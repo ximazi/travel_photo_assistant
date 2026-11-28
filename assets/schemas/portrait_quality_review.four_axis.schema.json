@@ -1,0 +1,423 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "status",
+        "evidence_by_axis",
+        "scores",
+        "fatal_flaws"
+      ],
+      "properties": {
+        "version": {
+          "const": "portrait-rubric-four-v0.1"
+        },
+        "status": {
+          "const": "ok"
+        },
+        "evidence_by_axis": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "portrait",
+            "composition",
+            "lighting",
+            "vibe"
+          ],
+          "properties": {
+            "portrait": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "region",
+                "observation"
+              ],
+              "properties": {
+                "region": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "observation": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                }
+              }
+            },
+            "composition": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "region",
+                "observation"
+              ],
+              "properties": {
+                "region": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "observation": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                }
+              }
+            },
+            "lighting": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "region",
+                "observation"
+              ],
+              "properties": {
+                "region": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "observation": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                }
+              }
+            },
+            "vibe": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "region",
+                "observation"
+              ],
+              "properties": {
+                "region": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "observation": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                }
+              }
+            }
+          }
+        },
+        "scores": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "portrait",
+            "composition",
+            "lighting",
+            "vibe"
+          ],
+          "properties": {
+            "portrait": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 10
+            },
+            "composition": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 10
+            },
+            "lighting": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 10
+            },
+            "vibe": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 10
+            }
+          }
+        },
+        "fatal_flaws": {
+          "type": "array",
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "code",
+              "region",
+              "observation"
+            ],
+            "properties": {
+              "code": {
+                "enum": [
+                  "background_photobomber",
+                  "underexposed_face"
+                ]
+              },
+              "region": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "observation": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "scores": {
+                "properties": {
+                  "portrait": {
+                    "type": "null"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "evidence_by_axis": {
+                "properties": {
+                  "portrait": {
+                    "properties": {
+                      "region": {
+                        "type": "null"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "evidence_by_axis": {
+                "properties": {
+                  "portrait": {
+                    "properties": {
+                      "region": {
+                        "type": "string",
+                        "minLength": 1,
+                        "pattern": "\\S"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "scores": {
+                "properties": {
+                  "composition": {
+                    "type": "null"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "evidence_by_axis": {
+                "properties": {
+                  "composition": {
+                    "properties": {
+                      "region": {
+                        "type": "null"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "evidence_by_axis": {
+                "properties": {
+                  "composition": {
+                    "properties": {
+                      "region": {
+                        "type": "string",
+                        "minLength": 1,
+                        "pattern": "\\S"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "scores": {
+                "properties": {
+                  "lighting": {
+                    "type": "null"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "evidence_by_axis": {
+                "properties": {
+                  "lighting": {
+                    "properties": {
+                      "region": {
+                        "type": "null"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "evidence_by_axis": {
+                "properties": {
+                  "lighting": {
+                    "properties": {
+                      "region": {
+                        "type": "string",
+                        "minLength": 1,
+                        "pattern": "\\S"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "scores": {
+                "properties": {
+                  "vibe": {
+                    "type": "null"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "evidence_by_axis": {
+                "properties": {
+                  "vibe": {
+                    "properties": {
+                      "region": {
+                        "type": "null"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "evidence_by_axis": {
+                "properties": {
+                  "vibe": {
+                    "properties": {
+                      "region": {
+                        "type": "string",
+                        "minLength": 1,
+                        "pattern": "\\S"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "status",
+        "reason"
+      ],
+      "properties": {
+        "version": {
+          "const": "portrait-rubric-four-v0.1"
+        },
+        "status": {
+          "const": "abstain"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      }
+    }
+  ]
+}
