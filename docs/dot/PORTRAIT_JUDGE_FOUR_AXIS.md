@@ -67,3 +67,7 @@ Refs #31。入口是经过初筛、能看到真人的真实成片，不是无人
 | --- | --- | --- |
 | 先证据 | `40dca7020b3b9e77f1debfd79697f1e00c22656b54f72baa110c4bef89753f49` | `cee3914d4b90609debd8a1de63efd4522a41381b65d75fceaf1c0795db494802` |
 | 先分数 | `e5779556978ffac18b18e56956ed9d85b4949b3451f0f96f15304e527ca40967` | `1621a54564e5248921e2598cdbc032a91cea087ea2fb10e5ce0e173f36e10ba9` |
+
+#### Gemini 的独立预检（只生成请求，未联网）
+
+[离线生成脚本](../../scripts/prepare_gemini_portrait_order_probe.py) 接受 `evidence-first` 或 `score-first`，输出供 native `generateContent` 使用的 **纯文本合成**请求体，不读取凭证、不发请求、不含照片。参照 [Google 原生接口定义](https://github.com/googleapis/googleapis/blob/master/google/ai/generativelanguage/v1beta/generative_service.proto)，仅请求用 schema 适配为支持的子集；两臂的唯一差别是 `ok` 分支的 `propertyOrdering`。仍须以原项目完整 JSON Schema 及四维评分程序检查真实返回；合成数值不进入照片提示词或标注。Windows 离线 4/4，两个 CLI 请求均已验证仅含文本，当前不代表 Gemini 已接受。实际调用先确认现用项目无付费、额度允许，仅做两次合成预检；分开核对模型版本、停止原因、完整校验和原始字段顺序，再决定是否运行符合权限的照片。不是换用其他模型的理由。
