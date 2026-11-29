@@ -71,3 +71,9 @@ Refs #31。入口是经过初筛、能看到真人的真实成片，不是无人
 #### Gemini 的独立预检（只生成请求，未联网）
 
 [离线生成脚本](../../scripts/prepare_gemini_portrait_order_probe.py) 接受 `evidence-first` 或 `score-first`，输出供 native `generateContent` 使用的 **纯文本合成**请求体，不读取凭证、不发请求、不含照片。参照 [Google 原生接口定义](https://github.com/googleapis/googleapis/blob/master/google/ai/generativelanguage/v1beta/generative_service.proto)，仅请求用 schema 适配为支持的子集；两臂的唯一差别是 `ok` 分支的 `propertyOrdering`。仍须以原项目完整 JSON Schema 及四维评分程序检查真实返回；合成数值不进入照片提示词或标注。Windows 离线 4/4，两个 CLI 请求均已验证仅含文本，当前不代表 Gemini 已接受。实际调用先确认现用项目无付费、额度允许，仅做两次合成预检；分开核对模型版本、停止原因、完整校验和原始字段顺序，再决定是否运行符合权限的照片。不是换用其他模型的理由。
+
+#### Windows 本地回放：固定模型与确认免费项目
+
+- 仅同步分支或生成预检请求体不会调用 Gemini。若同步后手动运行普通 Gemini CLI，本次试验须在当次 PowerShell 设置 `$env:TPA_MODEL_NAME = 'gemini-3.1-flash-lite'`。该分支未设置时仍默认 `gemini-2.5-flash`；按 [Google 迁移公告](https://aistudio.google.com/docs/deprecations#gemini-2.5-flash-models)，从 2026-12-01 起旧 ID 将转到 `gemini-3.5-flash-lite`，不能和固定 3.1 的结果混算。此次只记录风险，不改变产品默认值。
+- 发起合成预检前，确认 **native REST 此次实际选中的 `GEMINI_API_KEY` 所属项目**（已有进程变量优先于项目 `.env`；独立 worktree 不会自动同步私有 `.env`）。不要用 Google SDK 自动选到的 `GOOGLE_API_KEY`、默认 gcloud 项目或官网公开价格替代关联验证。
+- 只读核对该项目在 [AI Studio 的账单状态](https://aistudio.google.com/docs/billing#verify-billing)和当前模型可用的免费额度；两项未确认时保持离线，不打印凭证、不启用账单，也不试发请求来验证是否收费。预检的两臂都记录返回的 `modelVersion`，不同版本不作有效对照。
