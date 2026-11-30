@@ -43,7 +43,7 @@ class Proposal:
 
 def shortlist(proposals: Iterable[Proposal], anchors: Iterable[dict],
               size: tuple[int, int]) -> dict:
-    """Return provisional full-body options and deduped clean judge crops.
+    """Return provisional full-body options and deduped clean review views.
 
     Coordinates are upright normalized source values. Only geometry is tested:
     a possible-ground anchor is not permission to stand or a measurement of depth.
@@ -107,6 +107,14 @@ def shortlist(proposals: Iterable[Proposal], anchors: Iterable[dict],
         if not any(x["bbox"] == normalized_shape for x in group["placements"]):
             group["placements"].append({"source": p.source, "bbox": normalized_shape,
                                         "footpoint": foot, "standing_safety_verified": False})
+    full_pixels = (0, 0, w, h)
+    if groups and full_pixels not in groups:
+        # A real-pixel crop must compete against the original view. The
+        # reference does not imply that any original-frame placement passed.
+        groups = {
+            full_pixels: {"crop_pixels": full_pixels, "placements": [], "baseline": True},
+            **groups,
+        }
     return {"status": "needs_review" if groups else "no_supported_candidate",
             "clean_crop_count": len(groups), "groups": list(groups.values()),
             "rejected": rejected, "ranking": "not_run", "placement_winner": None}

@@ -5,6 +5,22 @@ silhouette guide. A public empty photograph can test diagnosis and candidate
 ranking only. It cannot provide an actual retake, a usable foothold, or a
 shutter outcome.
 
+## Clean framing comparison (not a retake)
+
+When at least one crop has a qualifying placement, the clean review export
+must contain the full unchanged view as well. If no full-frame placement
+passes, the baseline has `placements: []`; it is eligible for a framing
+preference but not an endorsed standing guide. Keep unchanged, tie and abstain
+available and randomize presentation without showing baseline labels. A
+preferred view without an eligible placement does not produce a placement
+winner. No eligible proposal still means no shortlist.
+
+Windows offline regression: five shortlist tests pass, including a 1200 × 800
+original where a landmark begins at normalized x = .008. An 800 × 800 crop
+with the same source silhouette passes the landmark inset while the original
+placement does not. Both clean views export without annotations, but only
+the square retains its proposed placement. No model or field capture ran.
+
 ## Capture-to-review dry run (before recruiting or shooting a scored pair)
 
 Choose a single capture path for both arms. Make two disposable scene-only
